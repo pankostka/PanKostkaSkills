@@ -59,9 +59,11 @@ Pozice zkratky v názvu míry nese význam:
 
 | Pozice | Co mění | Příklad |
 | --- | --- | --- |
-| **Prefix** | povahu čísla: `#` počet, `Ø` průměr | `#Dokladů`, `ØCena` |
+| **Před počítaným slovem** | povahu čísla: `#` počet, `Ø` průměr | `#Dokladů`, `ØCena`, `Posl. zaúčt. #Dny` |
 | **Suffix** | časový kontext | `HV LY`, `HV YTD` |
 | **Suffix na časovém tokenu** | operátor srovnání | `HV LY△`, `HV LY%` |
+
+`powerbi/measure-count-prefix` **`#` a `Ø` patří těsně před slovo, které počítá nebo průměruje**, ne nutně na začátek názvu. Na začátku stojí, když je to celá míra (`#Dokladů`). Uprostřed stojí, když míra patří do rodiny se společným začátkem, který ji drží v seznamu polí u příbuzných měr: `Posl. zaúčt. Datum` a `Posl. zaúčt. #Dny`, `Faktury Kč` a `Faktury #Položek`. Časový token a operátor zůstávají na konci (`Faktury #Položek LY△`).
 
 `powerbi/measure-token-order` Operátor `△` nebo `%` patří **za** časový token. Seznam polí řadí abecedně, takže `HV LY`, `HV LY%`, `HV LY△` drží pohromadě varianty jednoho období. U kombinace tokenů je **nejdřív kumulace, pak posun**: `YTD LY`, ne `LY YTD`. Tokeny, pravidla pro DAX a vzory jsou v `measures.md`.
 
@@ -107,6 +109,7 @@ Platí, jen když argument výše není prázdný. Argument je adresář (proch�
    - míra bez `formatString`: když vrací text (jméno uživatele, odkaz), je to v pořádku a hlášení vyřaď,
    - `powerbi/hide-technical`: odkrytý klíč, vědomá výjimka, nebo chyba,
    - `powerbi/attribute-prefix`: atributy mimo tvar `<Zkratka> <Atribut>`,
+   - `powerbi/measure-count-prefix`: `#` nebo `Ø` jinde než těsně před počítaným slovem, třeba `Posl. zaúčt. Dny#`,
    - TI míra, která opakuje tělo základní míry místo `CALCULATE([X], ...)`, `%` bez `ABS` ve jmenovateli, `PREVIOUSMONTH` místo `DATEADD` (viz `measures.md`),
    - obsah field parameterů: strop asi 30 položek, žádné klíče ani skryté sloupce, časové varianty zvlášť (viz `field-parameters.md`),
    - starší objekty z výjimek v `CLAUDE.md` repa: nehlas je jako chybu, jen připomeň, že se nepřejmenovávají bez potvrzení.

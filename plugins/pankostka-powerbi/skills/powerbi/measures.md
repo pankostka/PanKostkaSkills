@@ -1,6 +1,6 @@
 # Míry a time intelligence
 
-Doplněk skillu `pankostka-powerbi`. Pozice zkratek v názvu míry (prefix `#` a `Ø`, suffix s tokenem, operátor za tokenem) je v `SKILL.md`.
+Doplněk skillu `pankostka-powerbi`. Pozice zkratek v názvu míry (`#` a `Ø` před počítaným slovem, suffix s tokenem, operátor za tokenem) je v `SKILL.md`.
 
 ## Časové tokeny
 
