@@ -1,0 +1,11 @@
+{
+  "name": "pankostka-pptx",
+  "description": "Procesní schémata v PowerPointu - plavecké dráhy, barva podle vlastníka zboží, legenda, typy čar, audio namluvené z poznámek ke slidu a export slidu do PNG",
+  "author": {
+    "name": "Jiří Dvořák",
+    "url": "https://pankostka.cz"
+  },
+  "license": "MIT",
+  "repository": "https://github.com/pankostka/PanKostkaSkills",
+  "keywords": ["powerpoint", "pptx", "process", "swimlane", "tts"]
+}

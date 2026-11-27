@@ -49,6 +49,11 @@
       "name": "pankostka-audio-text",
       "source": "./plugins/pankostka-audio-text",
       "description": "Přepis nahrávky schůzky na text lokálně přes faster-whisper - prostředí a jeho pasti, výstup .txt, přepis jako podklad pro zápis ze schůzky"
+    },
+    {
+      "name": "pankostka-pptx",
+      "source": "./plugins/pankostka-pptx",
+      "description": "Procesní schémata v PowerPointu - plavecké dráhy, barva podle vlastníka zboží, legenda, typy čar, audio namluvené z poznámek ke slidu a export slidu do PNG"
     }
   ]
 }
