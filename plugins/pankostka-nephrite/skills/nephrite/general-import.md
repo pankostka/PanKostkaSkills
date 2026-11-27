@@ -21,9 +21,23 @@ Import umí číst ze souboru, nebo z databáze dotazem v `pre_qry`. U dotazu:
 
 Osvědčený postup je **procedura naplní vlastní tabulku a import nad ní jen vybírá**. Kontroly a převody se dají ladit v SQL, tabulka je vidět a import zůstává jednoduchý.
 
+**Dotaz může volat inline funkci** (`SELECT TOP 10 * FROM lcs.fn_...() ORDER BY ...`). Funkce vrací jen sloupce importu v pevném pořadí a pořadí je na jednom místě. Pro mapování dle pořadí je to praktické: definice sloupců se řídí funkcí. Počet sloupců funkce se dá porovnat s definicí dotazem do `sys.columns`.
+
+**Opakovaný import má vracet jen rozdíl proti cílové třídě**, tedy chybějící záznamy a ty se změněnou hodnotou. Import pak nezpracovává znovu všechno a nejsou potřeba příznaky, co už se přeneslo.
+
+**Rozsah odděl od hodnot.** Když se musí nejdřív zjistit, které záznamy se mají přenášet (třeba karty, které se za rok prodaly, ze statisíců položek dokladů), nepočítej to při každém importu. Rozsah drží vlastní tabulka, kterou procedura jen doplňuje o nové záznamy z krátkého okna (třeba posledních čtrnáct dní, při prázdné tabulce za rok). Hodnoty se čtou při každém importu znovu ze zdroje, takže se změna projeví i u záznamu, který už se dlouho nepřidával. Ověřeno: zjišťování rozsahu z milionů položek trvalo 13 s při každém běhu, s tabulkou rozsahu funkce pro import trvá 0,3 s.
+
 ## Mapování sloupců dle pořadí
 
-Sloupce dotazu se párují s definicí sloupců podle pořadí. **Definice musí obsahovat všechny importované sloupce ve stejném pořadí jako dotaz.** Definice s jediným sloupcem (třeba jen klíčem) nad dotazem s víc sloupci je chyba v nastavení: první sloupec dotazu se spáruje s klíčem a pro ostatní definice chybí.
+Sloupce dotazu se párují s definicí sloupců podle pořadí. **Definice musí obsahovat všechny importované sloupce ve stejném pořadí jako dotaz.** Definice s jediným sloupcem (třeba jen klíčem) nad dotazem s víc sloupci je chyba v nastavení: první sloupec dotazu se spáruje s klíčem a pro ostatní definice chybí. Při neshodě pořadí se hodnoty tiše posunou o sloupec, proto se přidání sloupce dělá na dvou místech, v dotazu a v definici.
+
+Funkce Editace definice sloupců navíc nabízí u každého řádku vlastnosti, které při mapování dle názvů nejsou: kontrolu délky textu, jak zacházet s nezadanou hodnotou, přesnost a zaokrouhlení desetinných míst, formulářovou logiku a primární klíč u konkrétního sloupce. Atribut, jehož název končí na `_nazev`, `_refer` nebo `_cispor`, se v definici vybírá ze seznamu, takže by se problém s názvy z předchozí sekce uplatnit neměl. Zatím neověřeno.
+
+### Vztahy v definici
+
+Podle nápovědy musí mít každý vztah v datech **tři sloupce**: pořadač, referenci a název, i když jsou prázdné. S atributem **Variabilní definice vztahu** na hlavičce importu se v definici sloupců u každého vztahu zaškrtne, které části jsou v datech (Pořadač, Ref, Název). Chybějící část jde zapsat do definice jako pevná hodnota, nebo zůstane prázdná. Bez zaškrtnuté Ref i Název import hlásí `Pro vztah č. ... musí být definován název nebo reference`.
+
+Ověřeno: vztah s **jedním sloupcem s referencí** a zaškrtnutým Ref (měrná jednotka u kmenové karty, účtovací skupina zboží) import navázal. Hodnota je tedy reference navazovaného záznamu. Zápis `'*' + cislo_subjektu` je z mapování dle názvů, s Ref v definici jsme ho nezkoušeli. Dynamický vztah zprava má řádek definice s prázdným názvem v DB názvu (`DB Název`), stranu vztahu je potřeba zkontrolovat.
 
 ## Mapování sloupců dle názvů
 
@@ -42,7 +56,11 @@ Sloupce se párují podle aliasu v dotazu. Definice sloupců pak není povinná,
 
 ## Cílový pořadač
 
-**Při mapování dle názvů jde jeden import jen do jednoho pořadače.** Volba Zadání cílového pořadače `Jako první atribut v souboru` je v nápovědě popsaná pro definici sloupců dle pořadí. S mapováním dle názvů import první hodnotu řádku spotřebuje jako číslo pořadače, ale seznam názvů neposune, takže každá hodnota skončí v sousedním sloupci (chyba `Couldn't store <...> in ... Column`). Pořadač nejde poslat ani jako atribut: `lcs.subjekty.cislo_poradace` nápověda řadí mezi atributy, které import nenabízí. Pro víc pořadačů proto vzniká kopie importu na každý pořadač, s pořadačem v definici a podmínkou v dotazu. **Primární klíč kontrolovat v nastav na Celá třída**, jinak import kartu přesunutou do jiného pořadače nenajde a založí duplicitu.
+**S mapováním dle pořadí může jeden import plnit víc pořadačů.** Zadání cílového pořadače se nastaví na `Jako první atribut v souboru`: první sloupec dotazu je číslo pořadače (`cislo_poradace`) a **v definici sloupců se nepopisuje**. Import proto čeká o jeden sloupec víc, než kolik má definice řádků. Když řádek Pořadač v definici zůstane, import hlásí `Chybný počet importovaných hodnot (skutečný počet: 7, očekávaný: 8)`. Ověřeno na kmenových kartách: dotaz vrací v prvním sloupci číslo pořadače a karty se založí do pořadače podle řádku. Pořadač se v dotazu dohledá podle názvu (`lcs.poradace`), takže dotaz nemusí znát čísla pořadačů.
+
+Neověřeno, jestli import přesune existující záznam do jiného pořadače, než v jakém už je. S primárním klíčem na celou třídu ho najde a nezaloží duplicitu, ale pořadač se pravděpodobně nezmění.
+
+**Při mapování dle názvů jde jeden import jen do jednoho pořadače.** Volba Zadání cílového pořadače `Jako první atribut v souboru` je určená pro definici sloupců dle pořadí, viz výše. S mapováním dle názvů import první hodnotu řádku spotřebuje jako číslo pořadače, ale seznam názvů neposune, takže každá hodnota skončí v sousedním sloupci (chyba `Couldn't store <...> in ... Column`). Pořadač nejde poslat ani jako atribut: `lcs.subjekty.cislo_poradace` nápověda řadí mezi atributy, které import nenabízí. Pro víc pořadačů proto vzniká kopie importu na každý pořadač, s pořadačem v definici a podmínkou v dotazu. **Primární klíč kontrolovat v nastav na Celá třída**, jinak import kartu přesunutou do jiného pořadače nenajde a založí duplicitu.
 
 ## Doklad s položkami
 
@@ -64,7 +82,7 @@ Přidat položky k existujícímu dokladu import neumí. Opakovaný běh s Přep
 
 ## Hodnota vztahu
 
-Vztah se dohledává podle reference, názvu a pořadače a musí se dohledat **právě jeden** záznam. Když reference není jednoznačná, dá se místo ní poslat **hvězdička a číslo primárního klíče** (`'*' + CAST(cislo_subjektu AS varchar(12))`), import pak hledá podle `cislo_subjektu`. Funguje i pro nonsubjektové třídy. Klíč se dohledá ve zdrojovém dotazu, takže chybějící vazba je vidět už tam, ne až v auditlogu.
+Vztah se dohledává podle reference, názvu a pořadače a musí se dohledat **právě jeden** záznam. Při definici sloupců dle pořadí viz Vztahy v definici výše. Když reference není jednoznačná, dá se při mapování dle názvů místo ní poslat **hvězdička a číslo primárního klíče** (`'*' + CAST(cislo_subjektu AS varchar(12))`), import pak hledá podle `cislo_subjektu`. Funguje i pro nonsubjektové třídy. Klíč se dohledá ve zdrojovém dotazu, takže chybějící vazba je vidět už tam, ne až v auditlogu.
 
 **Ověř, na jakou třídu vztah vede**, název vztahu to neříká. Cíl se pozná podle pořadače záznamů, které už ve vztahu jsou, v jiné databázi s daty (`lcs.subjekty.cislo_poradace` -> `lcs.poradace.cislo_tridy`). Když import hlásí `Nedohledán záznam pro vztah ... Nalezeno: 0 odpovídajících záznamů` i pro číslo subjektu, které existuje, vede vztah na jinou třídu.
 
