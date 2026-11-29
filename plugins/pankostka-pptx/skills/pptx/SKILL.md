@@ -51,7 +51,13 @@ Ke každému kroku patří ikona audia s krátkým namluveným komentářem. Too
 
 `pptx/audio-shape-name` **Tvar ikony se jmenuje `Audio <název ikony>`**, třeba `Audio 5 Výdejka`. Název tvaru je vidět a mění se v podokně Výběr (Domů -> Uspořádat -> Podokno výběru). Název ikony je číslo a název kroku tak, jak stojí v obdélníku. Ikona leží na pravém horním rohu obdélníku kroku.
 
-`pptx/audio-from-notes` **Text audia je řádek poznámek ve tvaru `<název ikony>: <text>`.** Řádek patří ikoně se stejným názvem. Ostatní řádky poznámek skript ignoruje, mohou tedy nést i obecný komentář ke slidu. Na začátek poznámek patří jedna věta, že texty audia jsou dole a namlouvají se skriptem. Text je mluvená řeč: celé věty, zkratky jen ty, které má slovník výslovnosti, bez šipek a závorek.
+`pptx/audio-from-notes` **Text audia je řádek poznámek ve tvaru `<název ikony>: <text>`.** Řádek patří ikoně se stejným názvem. Ostatní řádky poznámek skript ignoruje, mohou tedy nést i obecný komentář ke slidu. Text je mluvená řeč: celé věty, zkratky jen ty, které má slovník výslovnosti, bez šipek a závorek.
+
+`pptx/notes-intro` **Nad řádky audia stojí věta, čím audio vzniká, a odkazuje na skill, ne na cestu ke skriptu.** Prezentace se posílá a kopíruje bez projektu a kdo ji otevře, musí z poznámek poznat, že audio se nenamlouvá ručně a kde je slovník zkratek. Cesta ke skriptu se přesunem rozbije, název skillu zůstává. Znění:
+
+```text
+Texty audia. Řádek začíná názvem ikony a dvojtečkou, z textu za ní se audio namluví znovu skriptem namluvit_poznamky.py ze skillu pankostka-pptx, výslovnost zkratek je ve vyslovnost.txt vedle prezentace.
+```
 
 `pptx/audio-own-media` **Každá ikona má vlastní nahrávku.** PowerPoint při vložení stejného souboru (stejného obsahu) uloží nahrávku do `ppt/media/` jen jednou a ikony ji sdílejí. Přepsání jedné by pak změnilo všechny. Skript sdílenou nahrávku najde a skončí s chybou. Nová ikona se proto vkládá s jiným souborem než ostatní, třeba s krátkou nahrávkou jejího názvu, a skript ji pak přepíše.
 
@@ -101,5 +107,5 @@ Výchozí rozměr 1600 x 900 odpovídá slidu 16:9. Skript potřebuje Windows s 
 ## Argumenty
 
 - Bez argumentu skill jen načte zásady.
-- S cestou k `.pptx` zkontroluj schéma. Spusť `namluvit_poznamky.py` s `--dry-run`, přečti tvary a poznámky (postupem ze skillu `pptx`, nebo pohledem na export do PNG v dočasném adresáři) a vypiš neshody s pravidly výše s identifikátorem a návrhem opravy: ikona bez textu v poznámkách, řádek poznámek bez ikony, sdílená nahrávka, chybějící legenda, čára jiného typu, barva obdélníku podle dráhy místo vlastníka. **Nic neměň.**
+- S cestou k `.pptx` zkontroluj schéma. Spusť `namluvit_poznamky.py` s `--dry-run`, přečti tvary a poznámky (postupem ze skillu `pptx`, nebo pohledem na export do PNG v dočasném adresáři) a vypiš neshody s pravidly výše s identifikátorem a návrhem opravy: ikona bez textu v poznámkách, řádek poznámek bez ikony, chybějící úvodní věta k audiu, sdílená nahrávka, chybějící legenda, čára jiného typu, barva obdélníku podle dráhy místo vlastníka. **Nic neměň.**
 - S `--make` za cestou, nebo na pokyn slovy jako *namluv poznámky*, spusť `namluvit_poznamky.py` bez `--dry-run`. Pokud článek vedle prezentace odkazuje na PNG z prvního slidu, nabídni jeho nový export.
