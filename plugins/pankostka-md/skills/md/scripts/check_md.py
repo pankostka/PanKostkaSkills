@@ -207,6 +207,11 @@ def in_article_folder(image, base):
         d = parent
 
 
+def shared_folder(d):
+    """Tematická složka obsahuje víc než jeden článek bez vlastního adresáře (mimo NO_FOLDER)."""
+    return len([n for n in md_files(d) if n[:-3].lower() not in NO_FOLDER]) > 1
+
+
 def check_images(lines, fm_end, skip, path, findings):
     base = os.path.dirname(os.path.abspath(path))
     for i in range(fm_end, len(lines)):
@@ -228,6 +233,8 @@ def check_images(lines, fm_end, skip, path, findings):
                 continue  # neexistující cíl hlásí md/no-broken-link
             if not in_article_folder(image, base):
                 findings.append((i + 1, "md/attachment-own-folder", f"obrázek {target} neleží v adresáři žádného článku, přesuň ho do adresáře článku"))
+            elif os.path.dirname(image) == base and not is_structural(base) and shared_folder(base):
+                findings.append((i + 1, "md/article-folder", f"obrázek {target} leží vedle článku ve sdílené tematické složce s dalším článkem, dej článku vlastní adresář"))
 
 
 def check_wikilinks(lines, fm_end, skip, articles, path, findings):

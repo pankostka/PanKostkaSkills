@@ -74,7 +74,7 @@ Cenou je, že se články nedají vyjmenovat jedním výpisem `docs/`. `md/readm
 
 ## Adresář článku
 
-`md/article-folder` **Každý článek leží ve vlastním adresáři a všechno, co k němu patří, leží v tom adresáři nebo v jeho podadresářích**: obrázky, přílohy, ukázky, pomocné soubory `-TMP` i export do PDF. Článek nesmí ležet přímo v kořeni vaultu nebo repa ani ve strukturální složce, jako je `docs/`.
+`md/article-folder` **Článek dostává vlastní adresář, jakmile k němu patří příloha** (obrázek, dokument, ukázka, soubor `-TMP`, export do PDF) nebo podčlánek. Všechno, co k článku patří, pak leží v tom adresáři nebo v jeho podadresářích. Dokud k článku nic takového nepatří, zůstává jako samostatný soubor přímo v tematické složce. V kořeni vaultu nebo repa a ve strukturální složce, jako je `docs/` nebo `tasks/`, dostává článek vlastní adresář vždy, bez ohledu na přílohy.
 
 Důvod: článek je celek. Přesune se nebo smaže jako jeden adresář a nezůstanou po něm osiřelé přílohy. Ve společné složce na přílohy nebylo poznat, co patří ke kterému článku.
 
@@ -82,7 +82,7 @@ Důvod: článek je celek. Přesune se nebo smaže jako jeden adresář a nezůs
 
 **Jednotkou je adresář, ne soubor.** V adresáři článku smí ležet víc souborů `.md`: vedle článku poznámky, seznam úkolů, přepisy a jiné pomocné texty. Všechny jsou rovnocenné a platí pro ně stejná pravidla. Na web jde každý podle svého markeru 🌐. **Podadresář, ve kterém leží `.md`, je samostatný článek** a přílohy v něm patří jemu.
 
-Platí to všude stejně: v `docs/`, ve vaultu s know-how, ve wiki kostky i u úkolů v `tasks/`. Článek o objektu leží v adresáři objektu, třeba plnicí procedury, a s ním i kód objektu: `20_dim/nsp20DimUcet/` obsahuje `nsp20DimUcet.md`, `nsp20DimUcet.sql` a případně skript tabulky.
+Platí to stejně ve vaultu s know-how i ve wiki kostky: článek bez přílohy leží volně v tematické složce, s první přílohou dostává vlastní adresář. V `docs/` a v `tasks/` dostává článek vlastní adresář vždy, viz výjimka výše. Článek o objektu leží v adresáři objektu, třeba plnicí procedury, a s ním i kód objektu: `20_dim/nsp20DimUcet/` obsahuje `nsp20DimUcet.md`, `nsp20DimUcet.sql` a případně skript tabulky. Kód objektu je jeho přílohou, adresář proto vzniká vždy.
 
 Přejmenování článku adresář neovlivní. Přejmenování nebo přesun adresáře se dělá v Obsidianu, který opraví odkazy na články i přílohy v něm, viz `md/rename-in-obsidian`.
 
@@ -101,6 +101,8 @@ Vlastní adresář nedostávají soubory, jejichž jméno a umístění určuje 
 ## Přílohy
 
 `md/attachment-own-folder` Příloha je soubor, který článek doplňuje, ale sám článkem není: obrázek, XML vzorek, tabulka, dokument od dodavatele. **Leží v adresáři článku**, obvykle přímo vedle souboru `.md`. Podadresář je povolený, třeba když je příloh hodně, jen v něm nesmí ležet `.md`, jinak je to samostatný článek. Společná složka `Attachments/` v kořeni vaultu nebo v tematické složce se nepoužívá: příloha v ní nepatří žádnému článku.
+
+Leží-li víc článků bez přílohy pohromadě v tematické složce podle `md/article-folder` a jeden z nich přílohu dostane, stěhuje se do vlastního adresáře i s ní. Příloha vedle víc článků bez vlastních adresářů je nejednoznačná a skript ji hlásí jako `md/article-folder`.
 
 Odkaz na přílohu v adresáři jiného článku je dovolený, pokud funguje. Když se ten článek přesune nebo smaže, rozbitý odkaz ukáže `md/no-broken-link`. Kdo chce mít článek nezávislý, dá mu vlastní kopii přílohy.
 
@@ -222,7 +224,7 @@ Platí, jen když argument výše není prázdný. Argument je cesta k souboru, 
    - `md/utf8-no-bom`: soubor není v UTF-8 bez BOM,
    - `md/keyboard-chars`: zakázané znaky mimo bloky kódu a inline kód,
    - `md/no-hard-wrap`: odstavec, odrážka nebo citace zalomená uprostřed věty, tedy na pevnou šířku,
-   - `md/article-folder`: článek leží přímo v kořeni vaultu nebo repa, v `docs/` nebo v `tasks/` a není mezi výjimkami z tabulky v části Adresář článku. Dále obrázek nebo dokument v adresáři bez `-TMP`, ve kterém jsou jen články `-TMP`, protože by se commitnul bez článku,
+   - `md/article-folder`: článek leží přímo v kořeni vaultu nebo repa, v `docs/` nebo v `tasks/` a není mezi výjimkami z tabulky v části Adresář článku. Dále obrázek nebo dokument v adresáři bez `-TMP`, ve kterém jsou jen články `-TMP`, protože by se commitnul bez článku, a obrázek vedle článku ve společné tematické složce s dalším článkem bez vlastního adresáře, kde není poznat, komu patří,
    - `md/no-wikilink`: odkaz jako `[[...]]`, s návrhem standardního odkazu, když článek ve vaultu najde, a vložení článku `![[...]]`,
    - `md/no-broken-link`: relativní odkaz nebo obrázek, jehož cíl neexistuje,
    - `md/image-markdown-alt`: obrázek jako `![[...]]`, obrázek bez popisu,
@@ -242,7 +244,7 @@ Platí, jen když argument výše není prázdný. Argument je cesta k souboru, 
    - `md/standard-markdown`: syntaxe jen jednoho editoru, třeba zvýraznění `==text==` nebo komentář `%%...%%`,
    - `md/term-article`: jednotná terminologie a pojem článek,
    - `md/article-location` a `md/readme-index`: umístění článku (`docs/` nebo v adresáři objektu spolu s jeho kódem) a rozcestník v `README.md`,
-   - `md/article-folder`: tematická složka, ve které leží článek přímo, tedy vedle adresářů jiných článků. Skript ji od adresáře článku s podčlánkem nerozezná,
+   - `md/article-folder`: článek s přílohou nebo podčlánkem, který zůstal přímo v tematické složce místo vlastního adresáře, mimo případ, který chytí skript (příloha vedle víc článků bez adresáře),
    - `md/file-names`: název článku a složky podle tabulky Názvy souborů,
    - `md/attachment-own-folder`: příloha, která není obrázek, mimo adresář článku. Odkaz na kód nebo jiný soubor repa, který přílohou není, je v pořádku,
    - `md/tag-pascal-case` a `md/tag-one-variant`: tagy zapsané v textu jako `#Tag`, skript čte jen frontmatter,
