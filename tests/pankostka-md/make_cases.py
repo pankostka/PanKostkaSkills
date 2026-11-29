@@ -143,12 +143,16 @@ w("ok_folder/Markdown/odkaz.png", "")
 w("ok_folder/Rozepsaný-TMP/graf.png", "")  # adresář -TMP se nekontroluje
 w("ok_folder/Rozepsaný-TMP/Rozepsaný.md", "Rozepsaný článek.\n")
 
-# --- ko_article-folder: článek přímo v docs/ a v tasks/, příloha vedle článku -TMP v adresáři bez -TMP
+# --- ko_article-folder: článek přímo v docs/ a v tasks/, příloha vedle článku -TMP v adresáři bez -TMP,
+# obrázek vedle článku ve sdílené tematické složce s dalším článkem bez vlastního adresáře
 # kořen vaultu se tu zkoušet nedá: repo je samo vault, testovací vault by byl vnořený a jeho rozcestník je výjimka
-w("ko_article-folder/docs/Nasazení.md", "<!-- celkem 3 -->\nČlánek přímo v docs/.\n")
+w("ko_article-folder/docs/Nasazení.md", "<!-- celkem 4 -->\nČlánek přímo v docs/.\n")
 w("ko_article-folder/tasks/Úkol.md", "Úkol přímo v tasks/.\n")
 w("ko_article-folder/Koncept/Koncept-TMP.md", "Rozepsaný článek.\n")
 w("ko_article-folder/Koncept/graf.png", "")
+w("ko_article-folder/Sdílené/Článek A.md", "Text s obrázkem ![Popis](graf.png).\n")
+w("ko_article-folder/Sdílené/Článek B.md", "Jiný článek bez přílohy ve stejné složce.\n")
+w("ko_article-folder/Sdílené/graf.png", "")
 
 # --- ko_keyboard-chars
 a("ko_keyboard-chars", "Článek", """<!-- celkem 5 -->
