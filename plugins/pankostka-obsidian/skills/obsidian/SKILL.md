@@ -88,6 +88,8 @@ Konfigurace `.obsidian` se dělí na tři hromádky. Test: **jmenuje ten soubor 
 | Co jmenuje konkrétní články | `bookmarks.json`, `templates.json`, `types.json`, `plugins/*/data.json`, `workspace*.json` | nikdy |
 | Obsah vaultu | `README.md` | je to článek, ne konfigurace |
 
+**Výjimka z druhé hromádky:** `data.json` pluginu, který neukládá odkaz na žádný konkrétní článek (třeba Style Settings drží jen barvy a čísla), projde testem jako nastavení chování, ne obsah - patří do šablony. `data.json` pluginu jako Homepage nebo Bookmarks, který jmenuje konkrétní poznámku, do šablony nepatří nikdy.
+
 `obsidian/gitignore-plugin-code` a `obsidian/no-tracked-plugin-code` Do gitu jde `.obsidian` celý **kromě kódu pluginů, témat a stavu oken**. Řádky do `.gitignore` jsou v `gitignore.txt` v adresáři tohoto skillu (`${CLAUDE_SKILL_DIR}/gitignore.txt`):
 
 - `plugins/*/main.js` a `plugins/*/styles.css` jsou cizí kód, který se ze storu stáhne znovu. Verzuje se `manifest.json` (který plugin a v jaké verzi) a `data.json` (jeho nastavení). **Celé `plugins/` se neignoruje**, jinak by se ztratilo rozhodnutí, které pluginy vault používá.
@@ -103,6 +105,41 @@ Adresář `template/` v adresáři tohoto skillu je hromádka *jak se Obsidian c
 **Plugin Folder Notes v šabloně není.** Spojuje článek s adresářem podle shodného názvu, ale podle `pankostka-md` je název adresáře článku volný a v adresáři smí ležet víc článků. Plugin by tak pokryl jen část článků a při přejmenování adresáře by přejmenoval i článek, který se přejmenovat nemá.
 
 `obsidian/template-file-list` **Kopíruje se jmenovitý seznam souborů, adresář se nezrcadlí.** Zrcadlení by při další synchronizaci smazalo `data.json` pluginů a další soubory, které jmenují články cílového vaultu.
+
+## Vzhled
+
+`obsidian/theme-latte-legible` Výchozí vzhled Obsidianu (téma Latte) má na čtení dlouhého textu málo kontrastu a strom souborů vlevo barvy skoro nerozlišuje - soubor, adresář a obrázek vypadají stejně. Šablona proto počítá s tématem **AnuPpuccin** (`cssTheme: "AnuPpuccin"` v `appearance.json`) a pluginem **Style Settings**, kterým jde nastavení vyladit bez psaní CSS. Nejde o tmavý motiv - základ zůstává světlá paleta Latte, jen zesvětlená a zkontrastněná.
+
+**Plugin Style Settings sám nic nenastaví**, jen zpřístupní GUI. Hodnoty drží `plugins/obsidian-style-settings/data.json` - podle výjimky výše patří do šablony, protože nejmenuje žádný konkrétní článek. Výchozí paleta v `template/plugins/obsidian-style-settings/data.json`:
+
+- tmavší, čitelnější text (`ctp-custom-text`) na čistě bílém pozadí (`ctp-custom-base`, `ctp-custom-mantle`) - ne jen zvýšený kontrast, ale konkrétní odstíny, které na Latte nejsou výchozí,
+- zapnuté barevné ikony souborů (`anp-file-icons`) a Rainbow Folders ve stylu Full (`anp-alt-rainbow-style`), zjemněné na nižší krytí pozadí (`anp-rainbow-folder-bg-opacity`),
+- `anp-full-rainbow-text-color-toggle-light: true` - **povinné** spolu s Rainbow Folders, jinak se text adresáře renderuje bílou barvou (padá na `--background-primary` misto `--ctp-text`) a na světlém pozadí zmizí.
+
+Dva CSS snippety v `template/snippets/` doplňují to, co GUI Style Settings nepokryje:
+
+| Snippet | Co dělá |
+| --- | --- |
+| `ikony-pripon.css` | Ikony souborů podle přípony dostanou sytou barvu (obrázky růžová, PDF červená, `.md` článek modrá a další), a jsou větší a plně krycí - navazuje na `anp-file-icons`, jen mu mění barvu a velikost. |
+| `slozky-jemne.css` | Zjemní okraj Rainbow Folders (`--anp-rainbow-folder-border-opacity`), aby barva adresáře nebyla stejně výrazná jako jeho pozadí. |
+
+Obě musí být v `appearance.json` v `enabledCssSnippets`, jinak se neprojeví.
+
+### Doporučené pluginy
+
+V šabloně (`community-plugins.json`) už jsou a instaluje je krok Založení vaultu níže:
+
+- **Style Settings** a **AnuPpuccin** - viz výše,
+- **File Color** - ruční barvy jednotlivých souborů a adresářů ve stromu, nezávislé na Rainbow Folders,
+- **Base Board** - Kanban nad `Bases`.
+
+Mimo šablonu, na požádání uživatele pro konkrétní vault (typicky velký, s mnoha články):
+
+- **Dataview** - dotazovací jazyk nad frontmatterem a soubory, základ pro rozcestníky generované dotazem místo ručně psaného seznamu,
+- **Omnisearch** - fulltextové hledání s fuzzy shodou, lepší než vestavěné hledání ve velkém vaultu,
+- **Homepage** - otevře zvolenou poznámku při startu vaultu; `data.json` jmenuje konkrétní poznámku, takže do šablony nepatří a nastavuje se zvlášť pro každý vault.
+
+**Tyhle tři se neinstalují samy od sebe.** Stažení kódu pluginu nebo tématu mimo `${CLAUDE_SKILL_DIR}` dělá vždy uživatel přes GUI Obsidianu (Settings → Community plugins → Browse) - skill ani Claude nestahuje cizí kód. Teprve po potvrzení, že je plugin nainstalovaný a zapnutý, se upravuje jeho `data.json` nebo se zakládá poznámka, na kterou ukazuje.
 
 ## Založení vaultu
 

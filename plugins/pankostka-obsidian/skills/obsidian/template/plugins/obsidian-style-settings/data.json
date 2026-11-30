@@ -1,0 +1,15 @@
+{
+  "anuppuccin-theme-settings@@anp-file-icons": true,
+  "anuppuccin-theme-settings@@anp-alt-rainbow-style": "anp-full-rainbow-color-toggle",
+  "anuppuccin-theme-settings@@anp-rainbow-file-toggle": false,
+  "anuppuccin-theme-settings@@anp-full-rainbow-text-color-toggle-light": true,
+  "anuppuccin-theme-settings@@anp-full-rainbow-text-color-toggle-dark": false,
+  "anuppuccin-theme-settings@@anuppuccin-theme-light": "ctp-latte",
+  "anuppuccin-theme-settings@@ctp-custom-overlay2@@light": "#5c5f77",
+  "anuppuccin-theme-settings@@ctp-custom-surface2@@light": "#8c8fa1",
+  "anuppuccin-theme-settings@@ctp-custom-text@@light": "#1a1a1f",
+  "anuppuccin-theme-settings@@ctp-custom-base@@light": "#ffffff",
+  "anuppuccin-theme-settings@@ctp-custom-mantle@@light": "#ffffff",
+  "anuppuccin-theme-settings@@ctp-custom-crust@@light": "#f2f2f4",
+  "anuppuccin-theme-settings@@anp-rainbow-folder-bg-opacity": 0.35
+}

@@ -3,6 +3,8 @@
   "monospaceFontFamily": "Cascadia Code",
   "cssTheme": "AnuPpuccin",
   "enabledCssSnippets": [
-    "obrazek-vlevo"
+    "obrazek-vlevo",
+    "ikony-pripon",
+    "slozky-jemne"
   ]
 }

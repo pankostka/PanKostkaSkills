@@ -1,0 +1,94 @@
+/* Barevne ikony souboru podle pripony v levem panelu, inspirovane Windows/VS Code.
+   Navazuje na prepinac "Enable file icons" z AnuPpuccin (.anp-file-icons), jen meni barvu
+   a pridava pripony, ktere motiv sam neresi. */
+
+/* Vetsi a plne sycene ikony, at jsou vyraznejsi */
+.anp-file-icons .nav-file .nav-file-title[data-path]::before {
+  width: 17px;
+  height: 17px;
+  opacity: 1 !important;
+}
+
+/* Clanky (.md) - sycena modra, at jsou videt na kazdem barevnem pozadi slozky a jsou vyraznejsi */
+.anp-file-icons .nav-file .nav-file-title[data-path$=".md"]::before {
+  background-color: #364fc7;
+}
+
+/* Obrazky - ruzova */
+.anp-file-icons .nav-file .nav-file-title[data-path$=".png"]::before,
+.anp-file-icons .nav-file .nav-file-title[data-path$=".jpg"]::before,
+.anp-file-icons .nav-file .nav-file-title[data-path$=".jpeg"]::before,
+.anp-file-icons .nav-file .nav-file-title[data-path$=".gif"]::before,
+.anp-file-icons .nav-file .nav-file-title[data-path$=".webp"]::before,
+.anp-file-icons .nav-file .nav-file-title[data-path$=".bmp"]::before,
+.anp-file-icons .nav-file .nav-file-title[data-path$=".svg"]::before {
+  background-color: #e64980;
+}
+
+/* PDF - cervena */
+.anp-file-icons .nav-file .nav-file-title[data-path$=".pdf"]::before {
+  background-color: #c92a2a;
+}
+
+/* Canvas - oranzova */
+.anp-file-icons .nav-file .nav-file-title[data-path$=".canvas"]::before {
+  background-color: #f08c00;
+}
+
+/* Excalidraw - fialova */
+.anp-file-icons .nav-file .nav-file-title[data-path$=".excalidraw.md"]::before {
+  background-color: #9c36b5;
+}
+
+/* Audio - zelenomodra */
+.anp-file-icons .nav-file .nav-file-title[data-path$=".mp3"]::before,
+.anp-file-icons .nav-file .nav-file-title[data-path$=".wav"]::before,
+.anp-file-icons .nav-file .nav-file-title[data-path$=".m4a"]::before,
+.anp-file-icons .nav-file .nav-file-title[data-path$=".ogg"]::before,
+.anp-file-icons .nav-file .nav-file-title[data-path$=".flac"]::before {
+  background-color: #0ca678;
+}
+
+/* Video - azurova */
+.anp-file-icons .nav-file .nav-file-title[data-path$=".mp4"]::before,
+.anp-file-icons .nav-file .nav-file-title[data-path$=".mov"]::before,
+.anp-file-icons .nav-file .nav-file-title[data-path$=".mkv"]::before,
+.anp-file-icons .nav-file .nav-file-title[data-path$=".webm"]::before {
+  background-color: #1098ad;
+}
+
+/* Pripony bez vlastniho tvaru v AnuPpuccin - pouziji obecny obrys dokumentu, jen barevne */
+.anp-file-icons .nav-file .nav-file-title[data-path$=".csv"]::before,
+.anp-file-icons .nav-file .nav-file-title[data-path$=".tsv"]::before,
+.anp-file-icons .nav-file .nav-file-title[data-path$=".xlsx"]::before,
+.anp-file-icons .nav-file .nav-file-title[data-path$=".xlsm"]::before {
+  -webkit-mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M14.5 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7.5L14.5 2z'/%3E%3Cpath d='M14 2v6h6'/%3E%3C/svg%3E");
+  background-color: #2b8a3e;
+}
+
+.anp-file-icons .nav-file .nav-file-title[data-path$=".json"]::before {
+  -webkit-mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M14.5 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7.5L14.5 2z'/%3E%3Cpath d='M14 2v6h6'/%3E%3C/svg%3E");
+  background-color: #fab005;
+}
+
+.anp-file-icons .nav-file .nav-file-title[data-path$=".py"]::before {
+  -webkit-mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M14.5 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7.5L14.5 2z'/%3E%3Cpath d='M14 2v6h6'/%3E%3C/svg%3E");
+  background-color: #4263eb;
+}
+
+.anp-file-icons .nav-file .nav-file-title[data-path$=".sql"]::before {
+  -webkit-mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M14.5 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7.5L14.5 2z'/%3E%3Cpath d='M14 2v6h6'/%3E%3C/svg%3E");
+  background-color: #1864ab;
+}
+
+.anp-file-icons .nav-file .nav-file-title[data-path$=".docx"]::before,
+.anp-file-icons .nav-file .nav-file-title[data-path$=".doc"]::before {
+  -webkit-mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M14.5 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7.5L14.5 2z'/%3E%3Cpath d='M14 2v6h6'/%3E%3C/svg%3E");
+  background-color: #2b5797;
+}
+
+.anp-file-icons .nav-file .nav-file-title[data-path$=".pptx"]::before,
+.anp-file-icons .nav-file .nav-file-title[data-path$=".ppt"]::before {
+  -webkit-mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M14.5 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7.5L14.5 2z'/%3E%3Cpath d='M14 2v6h6'/%3E%3C/svg%3E");
+  background-color: #d9480f;
+}

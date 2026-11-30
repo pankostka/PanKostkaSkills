@@ -1,0 +1,4 @@
+/* Zjemneni Rainbow Folders - okraje adresaru nejsou tak vyrazne jako plna barva pozadi. */
+.anp-full-rainbow-color-toggle {
+  --anp-rainbow-folder-border-opacity: 0.4;
+}
