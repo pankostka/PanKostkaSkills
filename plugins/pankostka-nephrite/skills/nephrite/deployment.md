@@ -38,6 +38,14 @@ Zakomentovaný `USE` na testovací databázi je běžný a nech ho tam. Když ob
 
 **`<schéma>.<objekt>.sql`**, tedy přesně jak se objekt jmenuje v databázi, včetně malých písmen a podtržítek: `lcs.FirmaNSP_Ucet.sql`. DDL tabulky má `<schéma>.<objekt>.Table.sql`, jak ho pojmenuje SSMS. Sufixy `-VZOR`, `-DRAFT` a `-TMP` fungují jako všude jinde: název objektu je vše mezi první tečkou a pomlčkou se sufixem. Skripty, které objekt nezakládají, se jmenují popisně a schéma v názvu nemají.
 
+`nephrite/deploy-order` **Skripty, které se nasazují společně, nesou na začátku názvu pořadí nasazení**: trojmístné číslo a mezeru, `100 lcs.Firma_Davka.Table.sql`, `200 lcs.nsp_Firma_Zapis.sql`. Týká se to sady skriptů jednoho řešení v jednom adresáři, kde na pořadí záleží: procedura potřebuje tabulku, `GRANT` roli, podpis certifikátem hotovou proceduru, job všechno ostatní. Správce pak pouští soubory tak, jak je seřadí průzkumník, a pořadí nemusí hledat v dokumentaci. Samostatný skript objekt bez závislostí na ostatních číslo nemá.
+
+- **Stovky jsou druh objektu, desítky pořadí uvnitř**: `0xx` role a další předpoklady, `1xx` tabulky, `2xx` procedury, `3xx` funkce a pohledy, `4xx` přihlášení, práva a podpisy, `5xx` joby. Když funkce volá proceduru nebo naopak, rozhodne závislost, ne druh.
+- **Čísla po deseti**, aby šel nový skript vložit bez přečíslování ostatních.
+- **Krok bez skriptu** (UDA založená v Heliosu, obecný import, příkazový soubor pro `HeliosGreenXmlTask`) se zapíše do dokumentace řešení i s tím, před kterým číslem musí proběhnout.
+- **Skript, který se má pouštět na dvakrát, se rozdělí.** Když jedna jeho část musí proběhnout před ostatními skripty a druhá po nich (role před procedurami, podpis certifikátem po nich), dostane každá vlastní soubor a vlastní číslo.
+- Číslo je mimo název objektu, takže pravidlo o sufixech platí dál: název objektu je vše mezi první tečkou a pomlčkou se sufixem.
+
 ## Dump ze SSMS
 
 `nephrite/clean-dump` Skript vygenerovaný přes *Script Stored Procedure as* není hotový soubor. Než ho položíš do repa:

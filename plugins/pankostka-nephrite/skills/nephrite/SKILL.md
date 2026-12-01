@@ -183,7 +183,7 @@ Platí, jen když argument výše není prázdný. Argument je soubor `.sql`, ad
 
    Soubory a adresáře se sufixem `-TMP` skript přeskočí.
 
-2. **Projdi soubory sám** na to, co skript nepozná: `nephrite/no-write-system` u tabulek mimo seznam, `nephrite/nsp-raiserror` (zpráva bez instrukce pro uživatele), `nephrite/nsp-try-catch`, `nephrite/form-select` (doplňkové sloupce `_refer` a `_nazev`), `nephrite/cs-cn-suffix` a pravidla z `deployment.md` (`nephrite/one-file-all-dbs`, `nephrite/ddl-spadni`, `nephrite/select-before-update`). Kódování a `CREATE OR ALTER` kontroluje `pankostka-tsql`.
+2. **Projdi soubory sám** na to, co skript nepozná: `nephrite/no-write-system` u tabulek mimo seznam, `nephrite/nsp-raiserror` (zpráva bez instrukce pro uživatele), `nephrite/nsp-try-catch`, `nephrite/form-select` (doplňkové sloupce `_refer` a `_nazev`), `nephrite/cs-cn-suffix` a pravidla z `deployment.md` (`nephrite/one-file-all-dbs`, `nephrite/ddl-spadni`, `nephrite/select-before-update`, `nephrite/deploy-order`). Kódování a `CREATE OR ALTER` kontroluje `pankostka-tsql`.
 
 3. **Vypiš výsledek** po souborech, u každé neshody identifikátor pravidla a konkrétní návrh opravy, na konci souhrn.
 
