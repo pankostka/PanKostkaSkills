@@ -114,7 +114,7 @@ Konec procedury komentuj `END --KONEC PROCEDURY`.
 
 | Tabulka | Obsah |
 | --- | --- |
-| `lcs.auditlog_hlavicka` | jeden běh funkce: `cislo_transakce`, `funject` (číslo funkce, třeba `812` Spuštění importu), `pachatel`, `started`, `ended`, `stav` (`1` v pořádku, záporný při chybě) |
+| `lcs.auditlog_hlavicka` | jeden běh funkce: `cislo_transakce`, `funject` (číslo funkce, třeba `812` Spuštění importu, `8532` Spuštění obecného importu z klonu nebo z jobu), `pachatel`, `started`, `ended`, `stav` (`1` v pořádku, záporný při chybě) |
 | `lcs.auditlog_polozka` | hlášení běhu: `cislo_transakce`, `kdy`, `trida`, `popis`, `EWI` (`E` chyba, `W` varování, `I` informace) |
 
 ```sql
@@ -126,6 +126,14 @@ ORDER BY p.id
 ```
 
 Hlášení se opakují po řádcích importu, příčina bývá ve varování na začátku běhu. Proto je dobré nejdřív vyfiltrovat jedinečné texty, ne číst všechny řádky.
+
+## Odkaz, externí soubory a workflow zvenku
+
+**Odkaz `heliosgreen://`, který otevře záznam v klientu Heliosu, vyrobí funkce `lcs.nf_create_url_openform`.** Hodí se do mailu nebo do výsledku externí aplikace. Otevře se jen tam, kde je klient Heliosu nainstalovaný.
+
+**Soubor jde k záznamu připojit jako externí soubor (třída 145)** a uloží se podle typu úložiště nastaveného na pořadači. Úložiště Systém souborů - alter account kopíruje soubor aplikačním serverem pod alternativním účtem, takže uživatel na cílovou složku práva nepotřebuje. Externí soubor řeší dopravu souboru na server, ne jeho čtení: `.xlsx` je ZIP a T-SQL ho nerozbalí.
+
+**Workflow jde spustit zvenku vložením události typu `EXTERNAL` do `lcs.wf_event`.** Typ je na to určený, přesto je to zápis do systémové tabulky (`nephrite/no-write-system`) a chování workflow při chybě z dat čitelné není. Pro zakládání dokladů je čitelnější obecný import, chyby má v jednom auditlogu.
 
 ## Dokumentace Heliosu
 

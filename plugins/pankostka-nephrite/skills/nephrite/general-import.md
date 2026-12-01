@@ -114,6 +114,13 @@ Import spouští editační pravidla formuláře. Povinný vztah, který v dotaz
 
 **Kde import tráví čas, ukáže trace ze SQL Profileru.** Soubor `.trc` přečte `sys.fn_trace_gettable`, ale jen na serveru, kde soubor leží. Bez SQL Serveru ho přečte skript `${CLAUDE_SKILL_DIR}/scripts/read_trc.py <soubor.trc>`: sečte dobu, čtení a CPU podle dotazů s nahrazenými literály a ukáže, kolik času připadá na databázi a kolik na mezery mezi dotazy. Velký podíl mezer znamená, že brzdou je aplikace, ne SQL.
 
+## Spuštění
+
+- **Uživatel spustí import sám klonem funkce 8532 Spuštění obecného importu** nad pořadačem cílové třídy a jen vybere soubor. Stejné číslo funkce má v auditlogu i import spuštěný z jobu, viz `xml-task.md`. Spuštění z formuláře importu je funkce `812`, dotaz na poslední běh proto hledá obě čísla.
+- **Import ze souboru `.xlsx` potřebuje na aplikačním serveru ovladač ACE** a soubor musí být tabulka: jeden řádek na položku, hlavička dokladu zopakovaná na každém řádku. Soubor s hlavičkou v pevných buňkách tak naimportovat nejde. Musí ho přečíst něco jiného a uložit do vlastní tabulky, nad kterou import vybírá.
+- **Dávkové zpracování Heliosu s obecným importem v praxi nejede.** U jednoho zákazníka je dávka s poznámkou, že import nepodporuje transakce. Importy se řetězí jobem.
+- **Plánovač Heliosu (`lcs.qn_jobs`)** umí spouštět funkce s intervalem v sekundách a s podmínkou spuštění v SQL. Neověřené zůstává, kolikrát a v jaké transakci import volá zdrojovou proceduru a co zapíše prázdný běh.
+
 ## Chyby importu
 
 Výsledek importu se zapisuje do auditlogu, viz Auditlog ve `SKILL.md`. Import vypíše na začátku varování k definici (nerozpoznané sloupce), pak hlášení po řádcích a na konci souhrn: počet zpracovaných, úspěšných a neúspěšných záznamů a čísla chybných řádků.
