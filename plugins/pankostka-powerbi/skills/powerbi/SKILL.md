@@ -92,7 +92,7 @@ Platí, jen když argument výše není prázdný. Argument je adresář (proch�
    - `powerbi/measure-format-folder`: míra bez `formatString` nebo display folderu,
    - `powerbi/measure-token-order`: operátor před časovým tokenem, posun před kumulací,
    - `powerbi/fact-hidden-no-mdx`: skrytý sloupec tabulky `Fact*` bez `isAvailableInMdx: false`,
-   - `powerbi/role-name`: role mimo tvar `Role<Model><Skupina>`,
+   - `powerbi/role-name`: role mimo tvar `Role<Společnost><Skupina>` nebo `Role<Model><Skupina>`, tedy `Role` a PascalCase bez diakritiky a podtržítek,
    - `powerbi/select-name`: field parameter mimo tvar `Select[Dim]<Rozsah>[_TI][A|B]`.
 
 2. **Spusť kontrolu reportů**, pokud argument obsahuje reporty (`*.Report`) nebo je to `--changed` a změnil se report:

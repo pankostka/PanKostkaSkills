@@ -129,7 +129,7 @@ def check_file(path):
             elif word == "role":
                 name, _ = parse_name(rest)
                 if not RE_ROLE.fullmatch(name):
-                    findings.append((i + 1, "powerbi/role-name", f"role {name} není ve tvaru Role<Model><Skupina>"))
+                    findings.append((i + 1, "powerbi/role-name", f"role {name} není ve tvaru Role<Společnost><Skupina> nebo Role<Model><Skupina> (PascalCase bez diakritiky a podtržítek)"))
             continue
         if word in MEMBERS and table and (member is None or ind <= member_indent):
             if member:
