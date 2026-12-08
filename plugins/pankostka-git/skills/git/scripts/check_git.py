@@ -13,7 +13,7 @@ import re
 import subprocess
 import sys
 
-ALLOWED = {"VZOR", "DRAFT", "TMP"}
+ALLOWED = {"VZOR", "DRAFT", "AI", "TMP"}
 RE_SUFFIX = re.compile(r"-([A-Z]{3,})$")
 TEXT_EXT = {".md", ".sql", ".py", ".json", ".tmdl", ".txt", ".ps1", ".psm1", ".cmd", ".bat", ".sh", ".yml", ".yaml",
             ".xml", ".csv", ".css", ".js", ".html", ".pbir", ".platform", ".gitignore", ".gitattributes"}
@@ -70,7 +70,7 @@ def check_repo(arg):
             stem = name if name in dirs else os.path.splitext(name)[0]
             m = RE_SUFFIX.search(stem)
             if m and m.group(1) not in ALLOWED:
-                findings.append((os.path.join(root, name), 1, "git/allowed-suffix", f"sufix -{m.group(1)} není povolený, používej jen -VZOR, -DRAFT a -TMP"))
+                findings.append((os.path.join(root, name), 1, "git/allowed-suffix", f"sufix -{m.group(1)} není povolený, používej jen -VZOR, -DRAFT, -AI a -TMP"))
 
     # commit zprávy
     _, log = git(top, "log", "-50", "--format=%h%x00%s%x01")

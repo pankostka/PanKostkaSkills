@@ -1,6 +1,6 @@
 ---
 name: pankostka-md
-description: Zásady psaní dokumentace ve standardním Markdownu nezávisle na editoru (Obsidian, Markra) - čeština bez typografických znaků a bez oslovení čtenáře, odstavec na jednom řádku, kde článek leží, adresář na článek a přílohy v něm, názvy souborů, standardní odkazy místo wikilinků, mrtvé odkazy a obrázky, frontmatter a tagy, callouty, publikace na web. Použij vždy, když píšeš, upravuješ nebo kontroluješ soubor .md, tedy článek, README.md, CLAUDE.md, úkol nebo jinou dokumentaci. S argumentem (soubor, adresář nebo --changed) zkontroluje soubory proti zásadám a vypíše neshody.
+description: Zásady psaní dokumentace ve standardním Markdownu nezávisle na editoru (Obsidian, Markra) - čeština bez typografických znaků a bez oslovení čtenáře, odstavec na jednom řádku, kde článek leží, adresář na článek a přílohy v něm, názvy souborů, standardní odkazy místo wikilinků, mrtvé odkazy a obrázky, frontmatter a tagy, callouty, soubor -AI vedle článku a postup, když člověk z článku maže, publikace na web. Použij vždy, když píšeš, upravuješ nebo kontroluješ soubor .md, tedy článek, README.md, CLAUDE.md, úkol nebo jinou dokumentaci. S argumentem (soubor, adresář nebo --changed) zkontroluje soubory proti zásadám a vypíše neshody.
 argument-hint: "[soubor | adresář | --changed]"
 allowed-tools: Bash(python ${CLAUDE_SKILL_DIR}/scripts/check_md.py *) Bash(python3 ${CLAUDE_SKILL_DIR}/scripts/check_md.py *) Bash(python ${CLAUDE_SKILL_DIR}/scripts/convert_wikilinks.py *) Bash(python3 ${CLAUDE_SKILL_DIR}/scripts/convert_wikilinks.py *)
 ---
@@ -119,6 +119,30 @@ Pomocné soubory k článku, tedy testovací dotazy, výstupy měření, podklad
 `md/no-link-to-tmp` **Veřejný článek na soubor `-TMP` neodkazuje.** Soubor není v gitu ani na webu, takže čtenář narazí na mrtvý odkaz. Interní článek odkazovat smí, třeba úkol na výstup měření, protože ho čte ten, kdo soubor má na disku.
 
 **Cokoli, co má `-TMP` v názvu souboru nebo kdekoli v cestě, není v gitu ani na webu.** Rozepsaný článek mimo git proto dostane sufix na adresáři: `Nový článek-TMP/Nový článek.md`. Adresář se sufixem `-TMP` vyřadí i všechno uvnitř. Když má sufix jen soubor článku, přílohy vedle něj se commitnou bez článku. Pravidlo `md/article-folder` proto hlásí obrázek nebo dokument v adresáři, ve kterém jsou jen články `-TMP`.
+
+## Soubor -AI
+
+`md/ai-file` **Článek může mít vedle sebe soubor `<Článek>-AI.md`, který píše AI.** Článek je člověka: krátké shrnutí, rozhodnutí a otázky, které musí vyřešit on. Soubor `-AI` nese všechno ostatní: technický detail, popis skriptů, ověřená fakta, posouzené varianty a odůvodnění. Člověk ho kontrolovat nemusí, takže AI může psát podrobně, aniž by tím zahltila článek.
+
+Důvod: AI produkuje víc textu, než člověk stíhá číst a promazávat. Když je obsah ve dvou vrstvách s jasnými rolemi, kontroluje člověk jen tu krátkou.
+
+- **Zdrojem pravdy je článek.** Když se soubor `-AI` s článkem rozejde, platí článek a soubor `-AI` se opraví.
+- **Rozhodnutí jsou jen v článku.** Soubor `-AI` je nanejvýš odůvodňuje. Tím se zúží, co se může rozejít.
+- **Odkazují na sebe navzájem.** Článek má jeden řádek s odkazem na soubor `-AI`, soubor `-AI` začíná odkazem zpět a větou, že ho píše AI a při rozporu platí článek. AI před prací na článku otevře i jeho soubor `-AI`.
+- **AI píše do souboru `-AI`, článek mění jen minimálně**, tedy o to, co má člověk rozhodnout nebo vědět.
+- **Zodpovězená otázka se v souboru `-AI` nahradí odpovědí.** Otázka zmizí a zůstane fakt v sekci, kam patří. Stačí, když člověk odpoví v chatu jednou větou.
+- **Soubor `-AI` jde do gitu i na web** podle stejných pravidel jako článek. Veřejný článek proto na soubor `-AI` bez markeru 🌐 neodkazuje, viz `md/no-link-to-private`.
+
+### Úprava článku člověkem
+
+Člověk smí z článku mazat, co nepotřebuje. AI pak porovná článek s předchozím stavem a smazaný obsah, který pro ni má cenu, přesune do souboru `-AI`. Aby nic nezmizelo bez možnosti návratu:
+
+1. **Před úpravou musí existovat předchozí stav.** V gitu je to poslední commit: AI svou změnu článku commituje hned, takže `git diff` po úpravě ukáže přesně to, co člověk smazal. Mimo git (vault na sdíleném disku) uloží AI po každém svém zápisu do článku snímek do `%USERPROFILE%\.claude\snapshots\<vault>\<cesta k článku>`, tedy mimo vault, aby ho sdílený disk nesynchronizoval kolegům. Když snímek chybí, AI ho založí, než člověk začne mazat. Záchranou zůstává historie verzí sdíleného disku (OneDrive, SharePoint).
+2. **Člověk upraví článek a řekne, že je hotovo.**
+3. **AI porovná článek se snímkem nebo commitem** a navrhne, co kam přesune: fakta a odůvodnění do souboru `-AI`, zbytečné nechá zmizet. Smazané rozhodnutí nepřesune a zeptá se, protože do souboru `-AI` nepatří. Na smazané otázky upozorní zvlášť: nejsou podklad pro AI, ale úkol pro člověka, a ze souboru `-AI` je nikdo nepoloží.
+4. **AI přesun zapíše až po odsouhlasení** a pak uloží nový snímek nebo commituje.
+
+Ze souboru `-AI` člověk nemaže. Co z něj smaže, je pryč, protože pod ním už žádná další vrstva není.
 
 ## Názvy souborů
 

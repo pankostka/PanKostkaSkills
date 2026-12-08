@@ -1,6 +1,6 @@
 ---
 name: pankostka-git
-description: Zásady práce s gitem - commit zpráva bez dvojitých uvozovek a její předání shellu (PowerShell souborem bez BOM, Bash heredocem), kdy commitovat a pushovat, git příkazy po jednom, UTF-8 bez BOM, sufixy -VZOR, -DRAFT a -TMP v názvech souborů a adresářů, .gitignore pro -TMP, verzované hooky. Použij vždy, když commituješ, pushuješ, píšeš commit zprávu, pojmenováváš soubor se sufixem nebo upravuješ .gitignore. S argumentem (adresář repa) zkontroluje repo a vypíše neshody.
+description: Zásady práce s gitem - commit zpráva bez dvojitých uvozovek a její předání shellu (PowerShell souborem bez BOM, Bash heredocem), kdy commitovat a pushovat, git příkazy po jednom, UTF-8 bez BOM, sufixy -VZOR, -DRAFT, -AI a -TMP v názvech souborů a adresářů, .gitignore pro -TMP, verzované hooky. Použij vždy, když commituješ, pushuješ, píšeš commit zprávu, pojmenováváš soubor se sufixem nebo upravuješ .gitignore. S argumentem (adresář repa) zkontroluje repo a vypíše neshody.
 argument-hint: "[adresář repa]"
 allowed-tools: Bash(python ${CLAUDE_SKILL_DIR}/scripts/check_git.py *) Bash(python3 ${CLAUDE_SKILL_DIR}/scripts/check_git.py *)
 ---
@@ -46,6 +46,7 @@ V Bashi problém není, tam heredoc do `git commit -F -` projde čistě.
 
 - **`-VZOR`**: referenční implementace, kopíruj ji při zakládání podobného objektu.
 - **`-DRAFT`**: neověřeno, není v produkci. Nicméně je v gitu.
+- **`-AI`**: soubor, který vedle článku píše AI, viz `md/ai-file` ve skillu `pankostka-md`. Je v gitu.
 - **`-TMP`**: dočasný soubor nebo adresář mimo git, tedy poznámky, testovací dotazy, cizí kód pro inspiraci. Používat ho můžeš, ale jen pokud není moc velký.
 
 **Sufix na konci názvu adresáře platí pro všechny soubory uvnitř.**
@@ -82,7 +83,7 @@ Platí, jen když argument výše není prázdný. Argument je adresář repa.
    Když `python` neexistuje, použij `python3`. Skript spouštěj přes Bash, ne přes PowerShell: v PowerShellu volání padá na chybě `The command line is too long`. Výstup je jedna řádka na neshodu ve tvaru `soubor:řádek: [identifikátor] zpráva`. Nálezy se týkají celého repa, výjimka `pankostka: allow` tu proto není. Pravidla:
    - `git/tmp-gitignore`: `.gitignore` neignoruje soubor nebo adresář se sufixem `-TMP`,
    - `git/no-tracked-tmp`: git verzuje soubor se sufixem `-TMP`,
-   - `git/allowed-suffix`: sufix z velkých písmen, který není `-VZOR`, `-DRAFT` ani `-TMP`,
+   - `git/allowed-suffix`: sufix z velkých písmen, který není `-VZOR`, `-DRAFT`, `-AI` ani `-TMP`,
    - `git/utf8-no-bom`: textový soubor v gitu s BOM,
    - `git/message-file-in-ps` a `git/shell-syntax`: commit z posledních 50 se subjectem, který začíná BOM, `@` nebo `EOF`,
    - `git/hooks-path`: repo má adresář `hooks/`, ale `core.hooksPath` na něj nemíří.
