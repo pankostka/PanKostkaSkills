@@ -152,6 +152,8 @@ Sémantický model se jmenuje `Kostka<Mart>`. Pokud je celý mart určen jen pro
 
 `dwh/minimal-logging` **Minimální logování.** Pokud je databáze v recovery modelu SIMPLE (nebo BULK_LOGGED), jsou `SELECT ... INTO` a `INSERT ... WITH (TABLOCK)` do prázdné tabulky minimálně logované a transakční log zůstává malý i u stomilionových faktovek. Když se tahle vlastnost poruší, například `INSERT` do tabulky, která už řádky má, log naroste řádově a obvykle jde o chybu v návrhu, ne v nastavení. Jaký recovery model databáze má, patří do `CLAUDE.md` repa.
 
+`dwh/page-compression` **Komprese PAGE se zapíná v `CREATE TABLE`, ne rebuildem.** Tabulky vrstev se při každém plnění zakládají znovu, takže jednorázový `ALTER TABLE ... REBUILD` by další plnění nepřežil. Klauzule `WITH (DATA_COMPRESSION = PAGE)` patří přímo za definici tabulky a každý insert do heapu musí mít `TABLOCK`, jinak se stránky zkomprimují jen na ROW. Ověří se to sloupcem `compressed_page_count` v `sys.dm_db_index_physical_stats` (režim `SAMPLED`). Tabulka bývá na třetině až čtvrtině původní velikosti. Zápis ale stojí řádově víc CPU a čtení je levnější, takže se vyplatí jen tam, kde se tabulka po naplnění čte víckrát: faktovka martu, ze které se plní dimenze, se zrychlila o čtvrtinu, faktovka vrstvy 20 zapsaná jednou a přečtená dvakrát se zpomalila o 40 %. Kompresi zapínej po jedné tabulce a u každé změř délku kroku jobu proti výchozímu stavu.
+
 ## Výjimka z pravidla
 
 Vědomé porušení pravidla zapiš komentářem na řádek nálezu nebo na řádek nad ním. Komentář jmenuje identifikátor pravidla a za čárkou důvod:
