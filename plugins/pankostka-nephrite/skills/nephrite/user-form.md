@@ -67,6 +67,14 @@ Proto **každý zásah do oddílu s víc sloupci přeskládá všechna pole za n
 - místo odebraného pole se vloží prázdné místo stejné šířky: `<column Name="placeholder_<něco>" InputType="Placeholder" ColSpan="<původní>"></column>` (`Name` musí být v šabloně jedinečné; starší šablony místo toho používají pole s `InputType="label"`). Ověřeno: placeholder bez `Width` na místě pole s `Width="Auto"` vrátí oddíl do původního rozložení,
 - nebo se o uvolněné buňky zvětší `ColSpan` sousedního pole.
 
+`nephrite/udf-no-rowspan` **Pole přes víc řádků (`RowSpan`) ani skupinu se zalomením (`groupcolumn Break`) v hlavičce nepoužívej, i když je dokumentace Heliosu od `FormatVersion` 2 a 3 popisuje jako podporované.** Ověřeno na hlavičce faktury došlé (`FormatVersion="3"`, oddíl se 4 sloupci), kde měla poznámka (`textarea`) stát vpravo vedle dvou řádků s účtem a útvarem (každý `_refer` a `_nazev` s `LabelPos="None"`):
+
+- `RowSpan="2"`: pole se vykreslí, ale druhý řádek vedle se roztáhne na výšku textového pole, protože minimální výška `textarea` je zhruba tři řádky.
+- `RowSpan="3"` a třetí řádek z placeholderů (jeden přes dva sloupce, nebo dva po jednom): Helios špatně spočítá buňky, vytlačí `_nazev` druhého řádku o řádek níž a vykreslí ho přes poznámku. Část poznámky se pak ukáže až po kliknutí do ní.
+- Skupina (`InputType="group"`) se dvěma řádky přes `Break="True"` a poznámka vedle: první řádek skupiny se roztáhne a každý `groupcolumn` bez `LabelPos="None"` dostane vlastní popisek, u výpočtového popisku jeho technické jméno.
+
+Spolehlivé je jen rozložení po celých řádcích: pole vedle sebe v jednom řádku a víceřádkové pole pod nimi přes celou šířku (`ColSpan` = `TableColumns`) s nastavenou `Height`. Pole přes celou šířku nesmí být širší než ostatní řádky oddílu, jinak formulář dostane vodorovný posuvník.
+
 **Šířka pole (`Width`) je zhruba v pixelech** při 100% měřítku Windows. Kalibrováno jednou podle snímku formuláře a změřením textu písmem klienta (Segoe UI 9 pt přes GDI `GetTextExtentPoint32`), přepočítávat to znovu není potřeba, stačí odhad:
 
 | Co | Odhad |
