@@ -98,6 +98,15 @@ Konec procedury komentuj `END --KONEC PROCEDURY`.
 
 **Šířky a formáty sloupců přehledu jsou data**, ne definice. Sedí v systémové tabulce konfigurace přehledů `lcs.noris_gs_main` (`cislo_sablony`, `colwidth`, `sl_format_net`), `colwidth = -1` znamená skrytý sloupec. `nephrite/grid-own-columns` **`UPDATE` nad nimi vždy omez na vlastní sloupce**: vzor s `and expression like '%where 1=1%'` je tam právě proto, aby nešlo přepsat systémové sloupce šablony. Bez toho omezení se přepíše i to, co patří Heliosu, a přehled se rozbije všem.
 
+`nephrite/grid-expression-lowercase` **Klíčová slova ve výrazu sloupce přehledu piš malými písmeny**, hlavně `order by`: `string_agg(x, ';') within group (order by x)`. Helios skládá SELECT přehledu jako text a hlavní klíčová slova v něm hledá podle velkých písmen. `ORDER BY` uvnitř výrazu proto vezme jako řazení celého přehledu a přepíše ho. Přehled pak spadne na `Invalid syntax for GetSelectForFirstColumn() ... doesn't conform Noris rules for syntax`, i když je výraz v SSMS v pořádku. Vadný sloupec je ten, u kterého text SELECTu v hlášce končí. Všechny takové výrazy v databázi najde:
+
+```sql
+SELECT m.cislo_sablony, m.hl_text_net, m.expression
+FROM lcs.noris_gs_main m
+WHERE 1=1
+AND m.expression COLLATE Latin1_General_BIN LIKE '%ORDER BY%'
+```
+
 **Celou šablonu přehledu do jiné databáze nepřenášej SQL skriptem, ale offline importem** s volbou Vždy vkládat a pak zkontroluj, že má práva. Šablona bez práv není vidět nikomu. Podrobnosti v `grid-template.md`.
 
 ## Adresáti mailů
@@ -183,7 +192,7 @@ Platí, jen když argument výše není prázdný. Argument je soubor `.sql`, ad
 
    Soubory a adresáře se sufixem `-TMP` skript přeskočí.
 
-2. **Projdi soubory sám** na to, co skript nepozná: `nephrite/no-write-system` u tabulek mimo seznam, `nephrite/nsp-raiserror` (zpráva bez instrukce pro uživatele), `nephrite/nsp-try-catch`, `nephrite/form-select` (doplňkové sloupce `_refer` a `_nazev`), `nephrite/cs-cn-suffix` a pravidla z `deployment.md` (`nephrite/one-file-all-dbs`, `nephrite/ddl-spadni`, `nephrite/select-before-update`, `nephrite/deploy-order`). Kódování a `CREATE OR ALTER` kontroluje `pankostka-tsql`.
+2. **Projdi soubory sám** na to, co skript nepozná: `nephrite/no-write-system` u tabulek mimo seznam, `nephrite/nsp-raiserror` (zpráva bez instrukce pro uživatele), `nephrite/nsp-try-catch`, `nephrite/form-select` (doplňkové sloupce `_refer` a `_nazev`), `nephrite/grid-expression-lowercase`, `nephrite/cs-cn-suffix` a pravidla z `deployment.md` (`nephrite/one-file-all-dbs`, `nephrite/ddl-spadni`, `nephrite/select-before-update`, `nephrite/deploy-order`). Kódování a `CREATE OR ALTER` kontroluje `pankostka-tsql`.
 
 3. **Vypiš výsledek** po souborech, u každé neshody identifikátor pravidla a konkrétní návrh opravy, na konci souhrn.
 
