@@ -122,7 +122,18 @@ Odhad z dat výše rozhodne, do které šířky pole patří, ne přesné čísl
 
 Výsledek ověříš v databázi: pohled v `lcs.noris_form_views` má `zam_id = 0`, `master_template` a `entries_template` ukazují na šablony a v `grid_ms_net` je u `SplitterBar_MasterRelations` nová poloha (`positionForTabbed` pro otevírání v záložkách); implicitní pohled je řádek v `lcs.noris_defa_form_view`. Pohled ukazuje na šablonu číslem, takže pozdější úprava XML šablony se v pohledu projeví bez dalšího ukládání (ověřeno). Pohled se ukládá znovu jen kvůli změně velikosti okna nebo příček.
 
-**Barvy pole** (`FontAndColor`) ber z kalíšků, které databáze už používá v jiných šablonách, nebo ze systémových (`BadValue`, `ToProcess`, `GoodValue`, `Success`, `Warning`, `GroupLabel`, `InProcess`). Přehled použitých kalíšků dá regulární výraz `FontAndColor="'([^']+)'"` nad `sablona_xml` všech šablon. Kalíšek s firemním názvem (`Blue_front_protect`) v jiné databázi být nemusí. Ověřené podoby: `ToProcess` béžové pozadí, `BadValue` růžové pozadí (pole k vyplnění), `Success` zelené pozadí (součty). Barvu dávej jen polím, která mají vyniknout, a ne editovatelným polím, která mají vypadat jako ostatní vstupy.
+`nephrite/udf-color` **Každý UDF má barvu na několika podstatných polích, navrhni ji rovnou v první verzi.** Formulář vypadá lépe, podstatné je vidět na první pohled a je hned poznat, že jde o vlastní šablonu, ne o výchozí formulář výrobce. Totéž platí pro přehledy. Barva má mít ve všech formulářích stejný význam:
+
+| Kalíšek | Vzhled | Kam |
+| --- | --- | --- |
+| `BadValue` | sytě růžové pozadí | hlavní údaj záznamu (název, příjmení) nebo pole, které se musí vyplnit; jedno až dvě na formulář |
+| `ToProcess` | béžové až hnědé pozadí | s kým nebo s čím záznam souvisí: číslo a název organizace, expozitury, zboží |
+| `Success` | zelené pozadí | součty a celkové částky |
+| `GroupLabel` | modrý tučný text | nadpis oddílu (`InputType="label"`) |
+
+Hodnota je výraz, proto má uvnitř apostrofy: `FontAndColor="'BadValue'"`. Odstín určuje Helios, ne šablona, a `BadValue` i `ToProcess` jsou na velké ploše výrazné. Barevných polí proto má být málo.
+
+**Další kalíšky** ber z těch, které databáze už používá v jiných šablonách, nebo ze systémových (`BadValue`, `ToProcess`, `GoodValue`, `Success`, `Warning`, `GroupLabel`, `InProcess`). Přehled použitých kalíšků dá regulární výraz `FontAndColor="'([^']+)'"` nad `sablona_xml` všech šablon. Kalíšek s firemním názvem (`Blue_front_protect`) v jiné databázi být nemusí.
 
 `nephrite/udf-layout-check` **U každé úpravy porovnej rozložení oddílů před a po** skriptem `${CLAUDE_SKILL_DIR}/scripts/udf_layout.py`. Nad skriptem úpravy porovná XML z bloku vrácení s novým XML a vypíše jen oddíly, kde se mřížka změnila, řádek po řádku:
 
